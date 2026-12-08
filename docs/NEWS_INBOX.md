@@ -118,3 +118,9 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 
 - [ ] Update gh on the PC to 2.106.0 before the next local-weekly run, and note that gh auth logout now revokes the token — The local runs call gh, and logout behaviour changed. Label: `[HUMAN]` · Priority: P3 · https://github.com/cli/cli/releases/tag/v2.106.0
 - [ ] Add a boundary-and-report line to the gated per-repo agent prompt template ("if you find a way out of the sandbox, stop and report it") — Argus runs agents with repo write access, so a stated boundary is a cheap guardrail. Label: `[AGENT][LOCAL]` · Priority: P3 · https://safeguards.anthropic.com/2026/siren/
+
+## 2026-12-08
+
+**News and updates**
+
+- HashiCorp CI compromise: on Dec 5 two HashiCorp bot accounts pushed secret-stealing GitHub Actions workflows to 12 `hashicorp` repos (Vault, Consul, Packer and the AWS/Google/Azure/HCP Terraform providers). HashiCorp confirmed it on Dec 7 in [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), is rotating credentials, has restricted new releases and says it has found no tampered releases. [StepSecurity's reconstruction](https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline) shows the attacker pushing workflows on new branches, switching technique six times in about 80 minutes, using a harmless canary run first, and committing under an identity no real HashiCorp bot had used before. No Edward repo uses HashiCorp tools or actions. It is a real-world case for the still-open 2026-11-20 task (b) above, flagging workflow files added or changed by anyone other than Edward/Dependabot/Release Please: a bot token with push rights was enough, and an "unexpected committer on a workflow file" rule would have caught it.
