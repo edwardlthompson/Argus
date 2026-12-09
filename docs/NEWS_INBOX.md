@@ -124,3 +124,15 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 **News and updates**
 
 - HashiCorp CI compromise: on Dec 5 two HashiCorp bot accounts pushed secret-stealing GitHub Actions workflows to 12 `hashicorp` repos (Vault, Consul, Packer and the AWS/Google/Azure/HCP Terraform providers). HashiCorp confirmed it on Dec 7 in [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), is rotating credentials, has restricted new releases and says it has found no tampered releases. [StepSecurity's reconstruction](https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline) shows the attacker pushing workflows on new branches, switching technique six times in about 80 minutes, using a harmless canary run first, and committing under an identity no real HashiCorp bot had used before. No Edward repo uses HashiCorp tools or actions. It is a real-world case for the still-open 2026-11-20 task (b) above, flagging workflow files added or changed by anyone other than Edward/Dependabot/Release Please: a bot token with push rights was enough, and an "unexpected committer on a workflow file" rule would have caught it.
+
+## 2026-12-09
+
+**News and updates**
+
+- GitHub Security Lab released [gh secure](https://github.com/GitHubSecurityLab/gh-secure) ([GitHub blog, Dec 8](https://github.blog/security/secure-your-repository-in-two-minutes-gh-secure/)), a free `gh` extension that turns on five settings for a public repo in one pass: branch protection, private vulnerability reporting, secret scanning with push protection, Dependabot alerts and security updates, and CodeQL code scanning (`--dry-run` previews). Argus already scores branch protection (signals/hygiene.py), secret scanning and CodeQL (signals/security.py) and can enable Dependabot alerts and secret scanning + push protection (apply.py); private vulnerability reporting is the one setting it neither checks nor fixes.
+
+- GitHub made the Dependabot alert pause [generally available](https://github.blog/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/) (Dec 8): alerts now turn off on most repos with no push, creation or alert enablement in the past year, with existing alerts archived until the next push. Argus's 300-day `dependabot_alert_pause_risk` signal (signals/deps.py) already covers this; news only.
+
+**Tasks for the planning agent**
+
+- [ ] Add a private-vulnerability-reporting signal (`GET /repos/{owner}/{repo}/private-vulnerability-reporting`) and a matching fix (`PUT` on the same endpoint) for public repos — It is the one setting from GitHub's gh secure baseline that Argus does not yet check or fix. Label: `[AGENT][LOCAL]` · Priority: P3 · https://github.blog/security/secure-your-repository-in-two-minutes-gh-secure/
