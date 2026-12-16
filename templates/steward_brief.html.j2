@@ -117,7 +117,6 @@
     <div class="stats">
       <div class="stat"><div class="n">{{ view.stats.repos }}</div><div class="l">Repos</div></div>
       <div class="stat"><div class="n">{{ view.stats.open_fixes }}</div><div class="l">Open fixes</div></div>
-      <div class="stat"><div class="n">{{ view.stats.mean_attention }}</div><div class="l">Mean attention</div></div>
       <div class="stat"><div class="n">{{ view.stats.human_fixes }}</div><div class="l">Human leftovers</div></div>
     </div>
 
@@ -136,17 +135,6 @@
 
     <h2>Portfolio charts</h2>
     <div class="grid">
-      <div class="panel">
-        <h3>Attention</h3>
-        <div class="hist">
-          {% for b in view.charts.attention_hist %}
-          <div class="hist-col">
-            <div class="col" style="height: {{ b.pct if b.pct > 0 else 3 }}%"></div>
-            <span class="lab">{{ b.label }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
       <div class="panel">
         <h3>Fix classes</h3>
         <div class="hbar">

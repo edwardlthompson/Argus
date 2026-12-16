@@ -71,7 +71,8 @@ def test_pages_safe_omits_issue_titles_and_grandma():
     assert full["grandma_tasks"]
     assert any(r["key"] == "SEC" for r in safe["charts"]["prefix_groups"])
     assert safe["charts"]["rubric_means"]
-    assert "bar_width" in safe["fleet"][0]
+    assert "issues" in safe["fleet"][0]
+    assert "attention" not in str(safe).lower()
 
 
 def test_write_portfolio_pages_and_steward(tmp_path):
