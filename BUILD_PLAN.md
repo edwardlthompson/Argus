@@ -85,6 +85,27 @@ Standing queue for Cursor Cloud. Rows: `🔲 [AGENT][CLOUD] … — scope: path`
 _No cloud agent items._
 <!-- cloud-agent-lane:end -->
 
+<!-- open-items-sync:begin -->
+## Open items (GitHub sync 2026-12-16)
+
+Source: `edwardlthompson/Argus` open issues, open PRs and open Dependabot alerts, read live with `gh api`. Counts: **0** issues · **1** PRs · **0** Dependabot alerts. Re-running the sync replaces this block. Finished rows move to `COMPLETED_TASKS.md`.
+
+Legend: 🔲 todo · ✅ done · ❌ blocked. `[AGENT][LOCAL]` = the agent can fix it in this repo. `[HUMAN]` = needs your decision, a merge, or a GitHub setting.
+
+### Open GitHub issues
+
+_None open._
+
+### Open pull requests
+
+- 🔲 [HUMAN] Review, then merge or close PR #37 (`cursor/argus-runner-weekly-diagnostics-2755`): docs(build-plan): argus-runner weekly diagnostics checklist — scope: PR #37
+
+### Open Dependabot alerts
+
+_None open._
+
+<!-- open-items-sync:end -->
+
 ## Archived Sprints
 
 | Sprint | Complete | Archive |
