@@ -36,17 +36,6 @@ def _meta_line(plan: RepoPlan) -> str:
     )
 
 
-def _band(attention: float, open_any: bool) -> str:
-    """Badge band for UI. No open Argus fixes → always good (score still shown)."""
-    if not open_any:
-        return "good"
-    if attention >= 55:
-        return "high"
-    if attention >= 35:
-        return "medium"
-    return "good"
-
-
 def _gh_open_issues(plan: RepoPlan) -> int:
     """True GitHub Issues only (PRs stripped). GitHub's open_issues_count includes PRs."""
     raw = _raw(plan)
@@ -145,10 +134,9 @@ def _needs_attention_listing(plan: RepoPlan) -> bool:
     )
 
 
-def _urgency_key(plan: RepoPlan) -> tuple[int, int, int, int, str]:
-    """Red CI first, then Issues, then open Argus fixes, then open PRs (name tiebreak)."""
+def _urgency_key(plan: RepoPlan) -> tuple[int, int, int, str]:
+    """Most GitHub Issues first, then open Argus fixes, then open PRs (name tiebreak)."""
     return (
-        0 if _ci_failed(plan) else 1,
         -_gh_open_issues(plan),
         -_argus_open_count(plan),
         -_gh_open_prs(plan),
@@ -174,35 +162,6 @@ def _hbar(items: list[tuple[str, int | float]], *, limit: int = 8) -> list[dict[
         {"label": label, "value": value, "pct": round(100.0 * float(value) / peak, 1)}
         for label, value in top
     ]
-
-
-def _priority_spark(
-    priority: list[RepoPlan], cards: list[dict[str, Any]]
-) -> dict[str, Any]:
-    n = min(len(priority), len(cards))
-    if not n:
-        return {"points": [], "line": "", "area": ""}
-    pts: list[dict[str, Any]] = []
-    for i in range(n):
-        p, c = priority[i], cards[i]
-        x = 0.0 if n == 1 else round(320.0 * i / (n - 1), 1)
-        y = round(66.0 - (float(p.score.attention) / 100.0 * 56.0), 1)
-        pts.append(
-            {
-                "label": p.repo.name[:22],
-                "value": p.score.attention,
-                "band": c["band"],
-                "x": x,
-                "y": y,
-            }
-        )
-    line = "M " + " L ".join(f"{p['x']} {p['y']}" for p in pts)
-    area = (
-        f"M {pts[0]['x']} 66 L "
-        + " L ".join(f"{p['x']} {p['y']}" for p in pts)
-        + f" L {pts[-1]['x']} 66 Z"
-    )
-    return {"points": pts, "line": line, "area": area}
 
 
 def _rubric_means(plans: list[RepoPlan]) -> list[dict[str, Any]]:
@@ -251,9 +210,6 @@ def build_report_view(
 ) -> dict[str, Any]:
     active = [p for p in plans if p.repo.status != RepoStatus.ARCHIVED]
     archived = [p for p in plans if p.repo.status == RepoStatus.ARCHIVED]
-    att = [p.score.attention for p in plans]
-    mean_att = round(sum(att) / len(att), 1) if att else 0.0
-    max_att = max(att) if att else 0.0
     auto_n = sum(len(p.auto_fixes) for p in plans)
     agent_n = sum(len(p.agent_fixes) for p in plans)
     human_n = sum(len(p.human_fixes) for p in plans)
@@ -265,21 +221,14 @@ def build_report_view(
 
     fix_counts: dict[str, int] = {}
     lang_counts: dict[str, int] = {}
-    band_counts = {"high": 0, "medium": 0, "good": 0}
-    hist = [0, 0, 0, 0, 0]
     for p in plans:
-        a = float(p.score.attention)
-        hist[min(4, int(a // 20))] += 1
-        open_any = bool(p.human_fixes or p.agent_fixes or p.auto_fixes)
-        band_counts[_band(a, open_any)] += 1
         lang = str(_raw(p).get("language") or "Unknown")
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
         for m in (*p.human_fixes, *p.agent_fixes, *p.auto_fixes):
             fix_counts[m.fix.id] = fix_counts.get(m.fix.id, 0) + 1
     top_fixes = sorted(fix_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:8]
-    hist_max = max(hist) if hist else 1
 
-    # Full active fleet, Red CI → Issues → Argus fixes → PRs.
+    # Full active fleet, most Issues → Argus fixes → PRs.
     fleet_plans = sorted(active, key=_urgency_key)
     healthy_omitted = 0
     priority = fleet_plans  # grandma + spark helpers over full fleet
@@ -289,8 +238,6 @@ def build_report_view(
     hygiene_clean = 0
     zero_backlog = 0
     for p in fleet_plans:
-        open_any = bool(p.human_fixes or p.agent_fixes or p.auto_fixes)
-        band = _band(p.score.attention, open_any)
         open_n = _argus_open_count(p)
         gh_issues = _gh_open_issues(p)
         gh_prs = _gh_open_prs(p)
@@ -335,10 +282,7 @@ def build_report_view(
                 "name": p.repo.name,
                 "url": url,
                 "status": p.repo.status.value,
-                "band": band,
                 "lang": str(_raw(p).get("language") or "—"),
-                "attention": p.score.attention,
-                "bar_width": max(8, min(100, int(p.score.attention))),
                 "open_fixes": open_n,
                 "issues": gh_issues,
                 "prs": gh_prs,
@@ -353,7 +297,6 @@ def build_report_view(
                 "filter_key": filter_key,
             }
         )
-    cards = fleet_rows[:12]  # sparkline sample; fleet table uses all rows
 
     active_n = len(active)
     ci_total = ci_passing + ci_failing
@@ -431,8 +374,7 @@ def build_report_view(
     assessment = [
         f"Portfolio size: {len(plans)} repositories "
         f"({len(active)} non-archived, {len(archived)} archived).",
-        f"Mean attention {mean_att}/100 (max {max_att}); {open_fixes} open Argus fixes "
-        f"({human_n} human-class).",
+        f"{open_fixes} open Argus fixes ({human_n} human-class).",
     ]
     if top_fixes:
         assessment.append(
@@ -480,7 +422,6 @@ def build_report_view(
             if len(grandma) >= 5:
                 break
 
-    band_total = sum(band_counts.values()) or 1
     fix_total = open_fixes or 1
     prefixes = _prefix_groups(fix_counts)
     rubric = _rubric_means(plans)
@@ -502,8 +443,6 @@ def build_report_view(
             "human_fixes": human_n,
             "auto_fixes": auto_n,
             "agent_fixes": agent_n,
-            "mean_attention": mean_att,
-            "max_attention": max_att,
             "open_issues": issue_total,
             "open_prs": pr_total,
             "pr_dependabot": pr_dep,
@@ -521,22 +460,6 @@ def build_report_view(
         "charts": {
             "health_gauges": health_gauges,
             "backlog_top8": backlog_top8,
-            "attention_hist": [
-                {
-                    "label": lab,
-                    "count": hist[i],
-                    "pct": round(100.0 * hist[i] / hist_max, 1) if hist_max else 0,
-                }
-                for i, lab in enumerate(["0–20", "20–40", "40–60", "60–80", "80–100"])
-            ],
-            "bands": [
-                {
-                    "key": k,
-                    "count": band_counts[k],
-                    "pct": round(100.0 * band_counts[k] / band_total, 1),
-                }
-                for k in ("high", "medium", "good")
-            ],
             "fix_classes": [
                 {
                     "key": "auto",
@@ -563,13 +486,11 @@ def build_report_view(
             "languages": _hbar(
                 sorted(lang_counts.items(), key=lambda kv: (-kv[1], kv[0])), limit=8
             ),
-            "priority_attention": _priority_spark(priority[:12], cards),
-            "fleet_attention": _priority_spark(priority[:12], cards),
         },
         "assessment_bullets": assessment,
         "healthy_omitted": healthy_omitted,
         "target_first": target_first,
-        "priority_cards": cards,  # compat alias = first 12 fleet rows
+        "priority_cards": fleet_rows[:12],  # first 12 fleet rows
         "fleet": fleet_rows,
         "archived_cards": [
             {
@@ -586,9 +507,8 @@ def build_report_view(
             "YOLO merges chore(argus) / Dependabot (all bump levels, CI green); never force-push.",
             "Full weakness detail stays private (argus-history); Pages stay sanitized.",
         ],
-        "attention_blurb": (
-            "Attention is a deterministic 0–100 “needs work” score from config/rubric.yaml. "
-            "Fleet lists every active repo, sorted by Issues then open PRs. "
+        "issues_blurb": (
+            "Fleet lists every active repo, sorted by GitHub Issues, then Argus fixes, then open PRs. "
             "Issues and PRs stay in separate columns — GitHub’s open_issues_count wrongly "
             "includes PRs; Argus strips that. `argus explain owner/name` dumps one repo."
         ),

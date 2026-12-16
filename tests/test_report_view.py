@@ -2,24 +2,11 @@ from __future__ import annotations
 
 from argus.models import Confidence, RepoPlan, RepoRecord, RepoStatus, ScoreResult
 from argus.report_view import (
-    _band,
     _fix_prefix,
     _needs_attention_listing,
     _prefix_groups,
     build_report_view,
 )
-
-
-def test_band_empty_fixes_always_good():
-    assert _band(80, open_any=False) == "good"
-    assert _band(40, open_any=False) == "good"
-    assert _band(10, open_any=False) == "good"
-
-
-def test_band_with_open_fixes_uses_thresholds():
-    assert _band(60, open_any=True) == "high"
-    assert _band(40, open_any=True) == "medium"
-    assert _band(20, open_any=True) == "good"
 
 
 def test_prefix_groups_aggregate():
@@ -63,8 +50,8 @@ def test_fleet_lists_every_active_repo_sorted_by_issues():
     names = [r["name"] for r in view["fleet"]]
     assert names == ["noisy", "mid", "healthy"]
     assert view["healthy_omitted"] == 0
-    assert "bar_width" in view["fleet"][0]
-    assert view["charts"]["fleet_attention"]["points"]
+    assert "attention" not in view["fleet"][0]
+    assert "mean_attention" not in view["stats"]
 
 
 def test_fleet_sorts_issues_then_open_prs():

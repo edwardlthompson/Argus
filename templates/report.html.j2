@@ -347,42 +347,12 @@
       <div class="stat"><div class="n">{{ view.stats.repos }}</div><div class="l">Repositories</div></div>
       <div class="stat"><div class="n">{{ view.stats.active }}</div><div class="l">Active</div></div>
       <div class="stat"><div class="n">{{ view.stats.open_fixes }}</div><div class="l">Open fixes</div></div>
-      <div class="stat"><div class="n">{{ view.stats.mean_attention }}</div><div class="l">Mean attention</div></div>
       <div class="stat"><div class="n">{{ view.stats.human_fixes }}</div><div class="l">Human tasks</div></div>
       <div class="stat"><div class="n">{{ view.stats.archived }}</div><div class="l">Archived</div></div>
     </div>
 
     <h2>Charts</h2>
     <div class="charts" data-testid="charts-grid">
-      <div class="card chart-card">
-        <h3>Attention distribution</h3>
-        <div class="hist" role="img" aria-label="Histogram of attention scores">
-          {% for b in view.charts.attention_hist %}
-          <div class="hist-col">
-            <span class="cnt">{{ b.count }}</span>
-            <div class="col" style="height: {{ b.pct if b.pct > 0 else 3 }}%"></div>
-            <span class="lab">{{ b.label }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="card chart-card">
-        <h3>Attention bands</h3>
-        {% set bands = view.charts.bands %}
-        <div class="donut-wrap">
-          <div class="donut"
-               style="--p-high: {{ bands[0].pct }}; --p-medium: {{ bands[1].pct }}; --p-good: {{ bands[2].pct }};"
-               role="img"
-               aria-label="Band mix high {{ bands[0].count }}, medium {{ bands[1].count }}, good {{ bands[2].count }}"></div>
-          <ul class="legend">
-            {% for b in bands %}
-            <li><span class="swatch swatch-{{ b.key }}"></span> {{ b.key }} · {{ b.count }} ({{ b.pct }}%)</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-
       <div class="card chart-card">
         <h3>Open fixes by class</h3>
         <div class="hbar">
@@ -460,33 +430,7 @@
         {% endif %}
       </div>
 
-      <div class="card chart-card">
-        <h3>Fleet attention (top 12)</h3>
-        {% set spark = view.charts.fleet_attention or view.charts.priority_attention %}
-        {% if spark.points %}
-        <svg class="spark" viewBox="0 0 320 72" preserveAspectRatio="none" role="img" aria-label="Fleet attention sparkline">
-          <line class="axis" x1="0" y1="66" x2="320" y2="66" />
-          <path class="area" d="{{ spark.area }}" />
-          <path class="line" d="{{ spark.line }}" />
-          {% for p in spark.points %}
-            <circle class="dot" cx="{{ p.x }}" cy="{{ p.y }}" r="2.5">
-              <title>{{ p.label }}: {{ p.value }}</title>
-            </circle>
-          {% endfor %}
-        </svg>
-        <div class="hbar" style="margin-top:0.75rem">
-          {% for p in spark.points %}
-          <div class="hbar-row band-{{ p.band }}">
-            <span class="lab">{{ p.label }}</span>
-            <div class="track"><i style="width: {{ p.value }}%"></i></div>
-            <span class="val">{{ p.value }}</span>
-          </div>
-          {% endfor %}
-        </div>
-        {% else %}
-        <p class="meta">No fleet repos.</p>
-        {% endif %}
-      </div>
+
     </div>
 
     {% if view.grandma_tasks %}
@@ -514,24 +458,18 @@
             <th>Issues</th>
             <th>Open PRs</th>
             <th>Argus fixes</th>
-            <th>Attention</th>
           </tr>
         </thead>
         <tbody>
           {% for r in view.fleet %}
           <tr>
             <td>
-              <span class="badge badge-{{ r.band }}">{{ r.band }}</span>
               <a href="{{ r.url }}">{{ r.name }}</a>
             </td>
             <td>{{ r.lang }}</td>
             <td>{{ r.issues }}</td>
             <td>{{ r.prs }}</td>
             <td>{{ r.open_fixes }}</td>
-            <td class="attn-cell">
-              <span class="attn-n">{{ r.attention }}</span>
-              <div class="bar bar-{{ r.band }}" title="attention {{ r.attention }}/100"><span style="width:{{ r.bar_width }}%"></span></div>
-            </td>
           </tr>
           {% endfor %}
         </tbody>
@@ -553,9 +491,6 @@
 
     <h2>Overall Assessment</h2>
     <div class="card">
-      {% if view.attention_blurb %}
-      <p class="meta" style="margin:0 0 0.85rem"><strong>How attention works.</strong> {{ view.attention_blurb }}</p>
-      {% endif %}
       <ul class="assessment">
         {% for b in view.assessment_bullets %}
         <li>{{ b }}</li>

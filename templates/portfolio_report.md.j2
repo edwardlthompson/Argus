@@ -15,8 +15,6 @@
 | Archived | {{ view.stats.archived }} |
 | Open fixes | {{ view.stats.open_fixes }} |
 | Human tasks | {{ view.stats.human_fixes }} |
-| Mean attention | {{ view.stats.mean_attention }} |
-| Max attention | {{ view.stats.max_attention }} |
 
 {% if view.grandma_tasks %}
 ## Needs you
@@ -37,10 +35,10 @@
 
 ## Fleet
 
-| Repo | Lang | Issues | Open PRs | Argus fixes | Attention | Bar |
-|------|------|-------:|---------:|------------:|----------:|-----|
+| Repo | Lang | Issues | Open PRs | Argus fixes |
+|------|------|-------:|---------:|------------:|
 {% for r in view.fleet %}
-| [{{ r.name }}]({{ r.url }}) | {{ r.lang }} | {{ r.issues }} | {{ r.prs }} | {{ r.open_fixes }} | {{ r.attention }} | `{{ '█' * ((r.bar_width // 10) or 1) }}{{ '░' * (10 - ((r.bar_width // 10) or 1)) }}` |
+| [{{ r.name }}]({{ r.url }}) | {{ r.lang }} | {{ r.issues }} | {{ r.prs }} | {{ r.open_fixes }} |
 {% endfor %}
 
 {% if view.archived_cards %}
