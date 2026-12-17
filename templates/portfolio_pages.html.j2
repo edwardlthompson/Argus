@@ -223,12 +223,15 @@
     .seg-issues { background: var(--bad) !important; }
     .seg-fixes  { background: var(--warn) !important; }
     .seg-prs    { background: var(--accent) !important; }
+    .seg-bp     { background: #a78bfa !important; }
+    .hot-total { color: var(--bad) !important; }
     .val { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 2.2rem; text-align: right; font-size: 0.82rem; }
     .legend-inline { display: flex; gap: 0.85rem; font-size: 0.74rem; color: var(--muted); margin-top: 0.75rem; flex-wrap: wrap; }
     .swatch { width: 0.6rem; height: 0.6rem; border-radius: 2px; display: inline-block; margin-right: 0.3rem; vertical-align: middle; }
     .swatch-issues { background: var(--bad); }
     .swatch-fixes { background: var(--warn); }
     .swatch-prs { background: var(--accent); }
+    .swatch-bp { background: #a78bfa; }
 
     /* Filterable Fleet Table */
     .fleet-controls {
@@ -397,10 +400,11 @@
           {% for row in view.charts.backlog_top8 %}
           <div class="hbar-row">
             <a href="{{ row.url }}" target="_blank" rel="noopener" title="{{ row.name }}">{{ row.name }}</a>
-            <div class="track" title="Issues: {{ row.issues }}, Fixes: {{ row.open_fixes }}, PRs: {{ row.prs }}">
+            <div class="track" title="Issues: {{ row.issues }}, Fixes: {{ row.open_fixes }}, PRs: {{ row.prs }}, Build Plan: {{ row.bp_items }}">
               {% if row.issues_w %}<i class="seg-issues" style="width: {{ row.issues_w }}%"></i>{% endif %}
               {% if row.fixes_w %}<i class="seg-fixes" style="width: {{ row.fixes_w }}%"></i>{% endif %}
               {% if row.prs_w %}<i class="seg-prs" style="width: {{ row.prs_w }}%"></i>{% endif %}
+              {% if row.bp_w %}<i class="seg-bp" style="width: {{ row.bp_w }}%"></i>{% endif %}
             </div>
             <span class="val">{{ row.total }}</span>
           </div>
@@ -410,6 +414,7 @@
           <span><span class="swatch swatch-issues"></span>Issues</span>
           <span><span class="swatch swatch-fixes"></span>Open Fixes</span>
           <span><span class="swatch swatch-prs"></span>Open PRs</span>
+          <span><span class="swatch swatch-bp"></span>Build Plan Items</span>
         </div>
         {% else %}
         <p class="empty">Zero backlog across all active repositories.</p>
@@ -457,7 +462,7 @@
 
     <!-- Filterable Fleet Table -->
     <h2>Fleet ({{ view.stats.active }})</h2>
-    <p class="section-note">Every active repo — sorted by Red CI, Open Issues, Open Fixes, then Open PRs. GitHub Issues and PRs are strictly separated.</p>
+    <p class="section-note">Every active repo, highest <strong>Total</strong> first. Total = Issues + Open PRs + Open Fixes + OBPI (Open Build Plan Items: open 🔲 BUILD_PLAN rows plus unchecked NEWS_INBOX entries). OBPI is 0 where no local board has been scanned yet.</p>
     <div class="panel">
       {% if view.fleet %}
       <div class="fleet-controls">
@@ -478,6 +483,8 @@
               <th class="num">Issues</th>
               <th class="num">Open PRs</th>
               <th class="num">Open Fixes</th>
+              <th class="num">OBPI</th>
+              <th class="num">Total</th>
               <th>Last Push</th>
               <th>Status</th>
             </tr>
@@ -498,6 +505,8 @@
               <td class="num{% if r.issues == 0 %} muted-zero{% endif %}">{{ r.issues }}</td>
               <td class="num{% if r.prs == 0 %} muted-zero{% endif %}">{{ r.prs }}</td>
               <td class="num{% if r.open_fixes == 0 %} muted-zero{% endif %}">{{ r.open_fixes }}</td>
+              <td class="num{% if r.bp_items == 0 %} muted-zero{% endif %}" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">{{ r.bp_items }}</td>
+              <td class="num{% if r.total == 0 %} muted-zero{% elif r.total >= 20 %} hot-total{% endif %}"><strong>{{ r.total }}</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">{{ r.pushed_at }}</td>
               <td><span class="pill pill-{{ r.status_tone }}">{{ r.status_pill }}</span></td>
             </tr>

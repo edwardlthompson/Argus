@@ -134,9 +134,25 @@ def _needs_attention_listing(plan: RepoPlan) -> bool:
     )
 
 
-def _urgency_key(plan: RepoPlan) -> tuple[int, int, int, str]:
-    """Most GitHub Issues first, then open Argus fixes, then open PRs (name tiebreak)."""
+def _obpi_total(plan: RepoPlan, obpi: dict[str, int] | None) -> int:
+    """Open Build Plan Items (open BUILD_PLAN rows + unchecked news-inbox entries)."""
+    if not obpi:
+        return 0
+    return int(obpi.get(plan.repo.full_name.lower()) or 0)
+
+
+def _urgency_key(
+    plan: RepoPlan, obpi_total: int = 0
+) -> tuple[int, int, int, int, str]:
+    """Highest combined total first, then Issues, Argus fixes, PRs (name tiebreak)."""
+    total = (
+        _gh_open_issues(plan)
+        + _gh_open_prs(plan)
+        + _argus_open_count(plan)
+        + obpi_total
+    )
     return (
+        -total,
         -_gh_open_issues(plan),
         -_argus_open_count(plan),
         -_gh_open_prs(plan),
@@ -207,6 +223,7 @@ def build_report_view(
     read_only: bool = False,
     pages_safe: bool = False,
     actions_unavailable: bool | None = None,
+    obpi: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     active = [p for p in plans if p.repo.status != RepoStatus.ARCHIVED]
     archived = [p for p in plans if p.repo.status == RepoStatus.ARCHIVED]
@@ -228,8 +245,10 @@ def build_report_view(
             fix_counts[m.fix.id] = fix_counts.get(m.fix.id, 0) + 1
     top_fixes = sorted(fix_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:8]
 
-    # Full active fleet, most Issues → Argus fixes → PRs.
-    fleet_plans = sorted(active, key=_urgency_key)
+    # Full active fleet, highest combined total first.
+    fleet_plans = sorted(
+        active, key=lambda p: _urgency_key(p, _obpi_total(p, obpi))
+    )
     healthy_omitted = 0
     priority = fleet_plans  # grandma + spark helpers over full fleet
     fleet_rows: list[dict[str, Any]] = []
@@ -249,8 +268,10 @@ def build_report_view(
             ci_failing += 1
         if open_n == 0:
             hygiene_clean += 1
+        bp_items = _obpi_total(p, obpi)
         backlog = gh_issues + gh_prs + open_n
-        if backlog == 0 and not ci_fail:
+        row_total = backlog + bp_items
+        if backlog == 0 and not bp_items and not ci_fail:
             zero_backlog += 1
 
         if ci_fail:
@@ -292,6 +313,8 @@ def build_report_view(
                 "ci_failed": ci_fail,
                 "pushed_at": pushed_at,
                 "backlog": backlog,
+                "bp_items": bp_items,
+                "total": row_total,
                 "status_pill": status_pill,
                 "status_tone": status_tone,
                 "filter_key": filter_key,
@@ -308,7 +331,13 @@ def build_report_view(
     # Top-5 "Fix These First" public-safe priority cards (no security fix titles).
     target_first: list[dict[str, Any]] = []
     for row in fleet_rows:
-        if not (row["ci_failed"] or row["issues"] or row["open_fixes"] or row["prs"]):
+        if not (
+            row["ci_failed"]
+            or row["issues"]
+            or row["open_fixes"]
+            or row["prs"]
+            or row["bp_items"]
+        ):
             continue
         reasons: list[dict[str, str]] = []
         if row["ci_failed"]:
@@ -322,6 +351,11 @@ def build_report_view(
         if row["prs"]:
             n = row["prs"]
             reasons.append({"text": f"{n} Open PR{'s' if n != 1 else ''}", "tone": "info"})
+        if row["bp_items"]:
+            n = row["bp_items"]
+            reasons.append(
+                {"text": f"{n} Build Plan Item{'s' if n != 1 else ''}", "tone": "warn"}
+            )
         base_url = row["url"].rstrip("/")
         target_first.append(
             {
@@ -337,20 +371,29 @@ def build_report_view(
                 "issues": row["issues"],
                 "prs": row["prs"],
                 "open_fixes": row["open_fixes"],
+                "bp_items": row["bp_items"],
+                "total": row["total"],
                 "reasons": reasons,
             }
         )
         if len(target_first) >= 5:
             break
 
-    # Top-8 PR & Issue Backlog stacked bar data.
-    backlog_candidates = [r for r in fleet_rows if r["backlog"] > 0]
-    backlog_candidates.sort(key=lambda r: (-r["backlog"], -r["issues"], -r["open_fixes"], r["name"].lower()))
+    # Top-8 backlog stacked bar data (now includes Open Build Plan Items).
+    backlog_candidates = [r for r in fleet_rows if r["total"] > 0]
+    backlog_candidates.sort(
+        key=lambda r: (
+            -r["total"],
+            -r["issues"],
+            -r["open_fixes"],
+            -r["bp_items"],
+            r["name"].lower(),
+        )
+    )
     backlog_top = backlog_candidates[:8]
-    peak_backlog = max((r["backlog"] for r in backlog_top), default=1) or 1
+    peak_backlog = max((r["total"] for r in backlog_top), default=1) or 1
     backlog_top8: list[dict[str, Any]] = []
     for r in backlog_top:
-        total = r["backlog"]
         backlog_top8.append(
             {
                 "name": r["name"],
@@ -358,10 +401,12 @@ def build_report_view(
                 "issues": r["issues"],
                 "prs": r["prs"],
                 "open_fixes": r["open_fixes"],
-                "total": total,
+                "bp_items": r["bp_items"],
+                "total": r["total"],
                 "issues_w": round(100.0 * r["issues"] / peak_backlog, 1),
                 "fixes_w": round(100.0 * r["open_fixes"] / peak_backlog, 1),
                 "prs_w": round(100.0 * r["prs"] / peak_backlog, 1),
+                "bp_w": round(100.0 * r["bp_items"] / peak_backlog, 1),
             }
         )
 
@@ -386,6 +431,8 @@ def build_report_view(
         assessment.append("No open Argus fix matches — fleet looks clean on matched rules.")
     pr_total = sum(_gh_open_prs(p) for p in active)
     issue_total = sum(_gh_open_issues(p) for p in active)
+    bp_total = sum(_obpi_total(p, obpi) for p in active)
+    grand_total = issue_total + pr_total + open_fixes + bp_total
     if pr_total or issue_total:
         assessment.append(
             f"GitHub surface: {issue_total} Issues + {pr_total} open PRs "
@@ -456,6 +503,8 @@ def build_report_view(
             "hygiene_clean_pct": hygiene_clean_pct,
             "zero_backlog": zero_backlog,
             "zero_backlog_pct": zero_backlog_pct,
+            "build_plan_items": bp_total,
+            "grand_total": grand_total,
         },
         "charts": {
             "health_gauges": health_gauges,
