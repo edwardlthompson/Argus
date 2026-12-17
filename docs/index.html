@@ -223,12 +223,15 @@
     .seg-issues { background: var(--bad) !important; }
     .seg-fixes  { background: var(--warn) !important; }
     .seg-prs    { background: var(--accent) !important; }
+    .seg-bp     { background: #a78bfa !important; }
+    .hot-total { color: var(--bad) !important; }
     .val { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 2.2rem; text-align: right; font-size: 0.82rem; }
     .legend-inline { display: flex; gap: 0.85rem; font-size: 0.74rem; color: var(--muted); margin-top: 0.75rem; flex-wrap: wrap; }
     .swatch { width: 0.6rem; height: 0.6rem; border-radius: 2px; display: inline-block; margin-right: 0.3rem; vertical-align: middle; }
     .swatch-issues { background: var(--bad); }
     .swatch-fixes { background: var(--warn); }
     .swatch-prs { background: var(--accent); }
+    .swatch-bp { background: #a78bfa; }
 
     /* Filterable Fleet Table */
     .fleet-controls {
@@ -290,7 +293,7 @@
     <header class="hero">
       <div>
         <h1>Argus</h1>
-        <p>edwardlthompson portfolio health · 2026-12-16 · mode report</p>
+        <p>edwardlthompson portfolio health · 2026-12-17 · mode report</p>
       </div>
       <div class="hero-links">
         <a href="health-infographic.svg">Infographic SVG</a>
@@ -319,19 +322,19 @@
         <div class="sub">PRs excluded</div>
       </div>
       <div class="stat tone-warn">
-        <div class="n">88</div>
+        <div class="n">90</div>
         <div class="l">Open PRs</div>
-        <div class="sub">83 dep · 3 rel · 2 feat</div>
+        <div class="sub">85 dep · 3 rel · 2 feat</div>
       </div>
       <div class="stat tone-warn">
-        <div class="n">61</div>
+        <div class="n">17</div>
         <div class="l">Open Fixes</div>
-        <div class="sub">58 auto · 3 agent · 0 human</div>
+        <div class="sub">0 auto · 3 agent · 14 human</div>
       </div>
       <div class="stat tone-bad">
-        <div class="n">3.3%</div>
+        <div class="n">50.0%</div>
         <div class="l">Hygiene Clean</div>
-        <div class="sub">1/30 repos at 0 fixes</div>
+        <div class="sub">15/30 repos at 0 fixes</div>
       </div>
     </div>
 
@@ -356,34 +359,34 @@
       </div>
       
       <div class="gauge-card">
-        <div class="ring" aria-label="Hygiene Clean 3.3%">
+        <div class="ring" aria-label="Hygiene Clean 50.0%">
           <svg viewBox="0 0 84 84">
             <circle class="bg" cx="42" cy="42" r="36"></circle>
             <circle class="fg tone-bad" cx="42" cy="42" r="36"
               stroke-dasharray="226.2"
-              stroke-dashoffset="218.7"></circle>
+              stroke-dashoffset="113.1"></circle>
           </svg>
         </div>
         <div class="gauge-meta">
-          <div class="pct">3.3%</div>
+          <div class="pct">50.0%</div>
           <div class="title">Hygiene Clean</div>
-          <div class="sub">1/30 repos at 0 fixes</div>
+          <div class="sub">15/30 repos at 0 fixes</div>
         </div>
       </div>
       
       <div class="gauge-card">
-        <div class="ring" aria-label="Zero Backlog 3.3%">
+        <div class="ring" aria-label="Zero Backlog 6.7%">
           <svg viewBox="0 0 84 84">
             <circle class="bg" cx="42" cy="42" r="36"></circle>
             <circle class="fg tone-bad" cx="42" cy="42" r="36"
               stroke-dasharray="226.2"
-              stroke-dashoffset="218.7"></circle>
+              stroke-dashoffset="211.0"></circle>
           </svg>
         </div>
         <div class="gauge-meta">
-          <div class="pct">3.3%</div>
+          <div class="pct">6.7%</div>
           <div class="title">Zero Backlog</div>
-          <div class="sub">1/30 repos all-clear</div>
+          <div class="sub">2/30 repos all-clear</div>
         </div>
       </div>
       
@@ -398,99 +401,103 @@
       <div class="target-card">
         <div class="target-head">
           <span class="target-rank">#1</span>
-          <a class="target-name" href="https://github.com/edwardlthompson/Google-Messages-For-Desktop" target="_blank" rel="noopener">Google-Messages-For-Desktop</a>
-        </div>
-        <div class="pills">
-          
-          <span class="pill pill-warn">1 Open Issue</span>
-          
-          <span class="pill pill-warn">3 Open Fixes</span>
-          
-          <span class="pill pill-info">3 Open PRs</span>
-          
-        </div>
-        <div class="target-links">
-          <a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop/actions" target="_blank" rel="noopener">Actions</a>
-          <a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop/issues" target="_blank" rel="noopener">Issues (1)</a>
-          <a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop/pulls" target="_blank" rel="noopener">PRs (3)</a>
-        </div>
-      </div>
-      
-      <div class="target-card">
-        <div class="target-head">
-          <span class="target-rank">#2</span>
-          <a class="target-name" href="https://github.com/edwardlthompson/3d-game-optimizer" target="_blank" rel="noopener">3d-game-optimizer</a>
-        </div>
-        <div class="pills">
-          
-          <span class="pill pill-warn">1 Open Issue</span>
-          
-          <span class="pill pill-warn">3 Open Fixes</span>
-          
-          <span class="pill pill-info">1 Open PR</span>
-          
-        </div>
-        <div class="target-links">
-          <a href="https://github.com/edwardlthompson/3d-game-optimizer/actions" target="_blank" rel="noopener">Actions</a>
-          <a href="https://github.com/edwardlthompson/3d-game-optimizer/issues" target="_blank" rel="noopener">Issues (1)</a>
-          <a href="https://github.com/edwardlthompson/3d-game-optimizer/pulls" target="_blank" rel="noopener">PRs (1)</a>
-        </div>
-      </div>
-      
-      <div class="target-card">
-        <div class="target-head">
-          <span class="target-rank">#3</span>
-          <a class="target-name" href="https://github.com/edwardlthompson/iris" target="_blank" rel="noopener">iris</a>
-        </div>
-        <div class="pills">
-          
-          <span class="pill pill-warn">3 Open Fixes</span>
-          
-          <span class="pill pill-info">3 Open PRs</span>
-          
-        </div>
-        <div class="target-links">
-          <a href="https://github.com/edwardlthompson/iris/actions" target="_blank" rel="noopener">Actions</a>
-          <a href="https://github.com/edwardlthompson/iris/issues" target="_blank" rel="noopener">Issues (0)</a>
-          <a href="https://github.com/edwardlthompson/iris/pulls" target="_blank" rel="noopener">PRs (3)</a>
-        </div>
-      </div>
-      
-      <div class="target-card">
-        <div class="target-head">
-          <span class="target-rank">#4</span>
-          <a class="target-name" href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener">screen-wakelock-detector</a>
-        </div>
-        <div class="pills">
-          
-          <span class="pill pill-warn">2 Open Fixes</span>
-          
-          <span class="pill pill-info">9 Open PRs</span>
-          
-        </div>
-        <div class="target-links">
-          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/actions" target="_blank" rel="noopener">Actions</a>
-          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/issues" target="_blank" rel="noopener">Issues (0)</a>
-          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/pulls" target="_blank" rel="noopener">PRs (9)</a>
-        </div>
-      </div>
-      
-      <div class="target-card">
-        <div class="target-head">
-          <span class="target-rank">#5</span>
           <a class="target-name" href="https://github.com/edwardlthompson/aetherfeed" target="_blank" rel="noopener">aetherfeed</a>
         </div>
         <div class="pills">
           
-          <span class="pill pill-warn">2 Open Fixes</span>
+          <span class="pill pill-warn">1 Open Fix</span>
           
           <span class="pill pill-info">8 Open PRs</span>
+          
+          <span class="pill pill-warn">59 Build Plan Items</span>
           
         </div>
         <div class="target-links">
           <a href="https://github.com/edwardlthompson/aetherfeed/actions" target="_blank" rel="noopener">Actions</a>
           <a href="https://github.com/edwardlthompson/aetherfeed/issues" target="_blank" rel="noopener">Issues (0)</a>
           <a href="https://github.com/edwardlthompson/aetherfeed/pulls" target="_blank" rel="noopener">PRs (8)</a>
+        </div>
+      </div>
+      
+      <div class="target-card">
+        <div class="target-head">
+          <span class="target-rank">#2</span>
+          <a class="target-name" href="https://github.com/edwardlthompson/continuum-calendar" target="_blank" rel="noopener">continuum-calendar</a>
+        </div>
+        <div class="pills">
+          
+          <span class="pill pill-warn">1 Open Fix</span>
+          
+          <span class="pill pill-info">9 Open PRs</span>
+          
+          <span class="pill pill-warn">33 Build Plan Items</span>
+          
+        </div>
+        <div class="target-links">
+          <a href="https://github.com/edwardlthompson/continuum-calendar/actions" target="_blank" rel="noopener">Actions</a>
+          <a href="https://github.com/edwardlthompson/continuum-calendar/issues" target="_blank" rel="noopener">Issues (0)</a>
+          <a href="https://github.com/edwardlthompson/continuum-calendar/pulls" target="_blank" rel="noopener">PRs (9)</a>
+        </div>
+      </div>
+      
+      <div class="target-card">
+        <div class="target-head">
+          <span class="target-rank">#3</span>
+          <a class="target-name" href="https://github.com/edwardlthompson/open-fences" target="_blank" rel="noopener">open-fences</a>
+        </div>
+        <div class="pills">
+          
+          <span class="pill pill-warn">1 Open Fix</span>
+          
+          <span class="pill pill-info">4 Open PRs</span>
+          
+          <span class="pill pill-warn">29 Build Plan Items</span>
+          
+        </div>
+        <div class="target-links">
+          <a href="https://github.com/edwardlthompson/open-fences/actions" target="_blank" rel="noopener">Actions</a>
+          <a href="https://github.com/edwardlthompson/open-fences/issues" target="_blank" rel="noopener">Issues (0)</a>
+          <a href="https://github.com/edwardlthompson/open-fences/pulls" target="_blank" rel="noopener">PRs (4)</a>
+        </div>
+      </div>
+      
+      <div class="target-card">
+        <div class="target-head">
+          <span class="target-rank">#4</span>
+          <a class="target-name" href="https://github.com/edwardlthompson/agent-project-bootstrap" target="_blank" rel="noopener">agent-project-bootstrap</a>
+        </div>
+        <div class="pills">
+          
+          <span class="pill pill-warn">1 Open Fix</span>
+          
+          <span class="pill pill-info">3 Open PRs</span>
+          
+          <span class="pill pill-warn">27 Build Plan Items</span>
+          
+        </div>
+        <div class="target-links">
+          <a href="https://github.com/edwardlthompson/agent-project-bootstrap/actions" target="_blank" rel="noopener">Actions</a>
+          <a href="https://github.com/edwardlthompson/agent-project-bootstrap/issues" target="_blank" rel="noopener">Issues (0)</a>
+          <a href="https://github.com/edwardlthompson/agent-project-bootstrap/pulls" target="_blank" rel="noopener">PRs (3)</a>
+        </div>
+      </div>
+      
+      <div class="target-card">
+        <div class="target-head">
+          <span class="target-rank">#5</span>
+          <a class="target-name" href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener">screen-wakelock-detector</a>
+        </div>
+        <div class="pills">
+          
+          <span class="pill pill-info">9 Open PRs</span>
+          
+          <span class="pill pill-warn">22 Build Plan Items</span>
+          
+        </div>
+        <div class="target-links">
+          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/actions" target="_blank" rel="noopener">Actions</a>
+          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/issues" target="_blank" rel="noopener">Issues (0)</a>
+          <a href="https://github.com/edwardlthompson/screen-wakelock-detector/pulls" target="_blank" rel="noopener">PRs (9)</a>
         </div>
       </div>
       
@@ -506,83 +513,91 @@
         <div class="hbar">
           
           <div class="hbar-row">
-            <a href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener" title="screen-wakelock-detector">screen-wakelock-detector</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 9">
-              
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 81.8%"></i>
-            </div>
-            <span class="val">11</span>
-          </div>
-          
-          <div class="hbar-row">
             <a href="https://github.com/edwardlthompson/aetherfeed" target="_blank" rel="noopener" title="aetherfeed">aetherfeed</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 8">
+            <div class="track" title="Issues: 0, Fixes: 1, PRs: 8, Build Plan: 59">
               
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 72.7%"></i>
+              <i class="seg-fixes" style="width: 1.5%"></i>
+              <i class="seg-prs" style="width: 11.8%"></i>
+              <i class="seg-bp" style="width: 86.8%"></i>
             </div>
-            <span class="val">10</span>
+            <span class="val">68</span>
           </div>
           
           <div class="hbar-row">
             <a href="https://github.com/edwardlthompson/continuum-calendar" target="_blank" rel="noopener" title="continuum-calendar">continuum-calendar</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 8">
+            <div class="track" title="Issues: 0, Fixes: 1, PRs: 9, Build Plan: 33">
               
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 72.7%"></i>
+              <i class="seg-fixes" style="width: 1.5%"></i>
+              <i class="seg-prs" style="width: 13.2%"></i>
+              <i class="seg-bp" style="width: 48.5%"></i>
             </div>
-            <span class="val">10</span>
-          </div>
-          
-          <div class="hbar-row">
-            <a href="https://github.com/edwardlthompson/point-and-shoot" target="_blank" rel="noopener" title="point-and-shoot">point-and-shoot</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 8">
-              
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 72.7%"></i>
-            </div>
-            <span class="val">10</span>
-          </div>
-          
-          <div class="hbar-row">
-            <a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop" target="_blank" rel="noopener" title="Google-Messages-For-Desktop">Google-Messages-For-Desktop</a>
-            <div class="track" title="Issues: 1, Fixes: 3, PRs: 3">
-              <i class="seg-issues" style="width: 9.1%"></i>
-              <i class="seg-fixes" style="width: 27.3%"></i>
-              <i class="seg-prs" style="width: 27.3%"></i>
-            </div>
-            <span class="val">7</span>
-          </div>
-          
-          <div class="hbar-row">
-            <a href="https://github.com/edwardlthompson/chromaflow" target="_blank" rel="noopener" title="chromaflow">chromaflow</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 5">
-              
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 45.5%"></i>
-            </div>
-            <span class="val">7</span>
-          </div>
-          
-          <div class="hbar-row">
-            <a href="https://github.com/edwardlthompson/iris" target="_blank" rel="noopener" title="iris">iris</a>
-            <div class="track" title="Issues: 0, Fixes: 3, PRs: 3">
-              
-              <i class="seg-fixes" style="width: 27.3%"></i>
-              <i class="seg-prs" style="width: 27.3%"></i>
-            </div>
-            <span class="val">6</span>
+            <span class="val">43</span>
           </div>
           
           <div class="hbar-row">
             <a href="https://github.com/edwardlthompson/open-fences" target="_blank" rel="noopener" title="open-fences">open-fences</a>
-            <div class="track" title="Issues: 0, Fixes: 2, PRs: 4">
+            <div class="track" title="Issues: 0, Fixes: 1, PRs: 4, Build Plan: 29">
               
-              <i class="seg-fixes" style="width: 18.2%"></i>
-              <i class="seg-prs" style="width: 36.4%"></i>
+              <i class="seg-fixes" style="width: 1.5%"></i>
+              <i class="seg-prs" style="width: 5.9%"></i>
+              <i class="seg-bp" style="width: 42.6%"></i>
             </div>
-            <span class="val">6</span>
+            <span class="val">34</span>
+          </div>
+          
+          <div class="hbar-row">
+            <a href="https://github.com/edwardlthompson/agent-project-bootstrap" target="_blank" rel="noopener" title="agent-project-bootstrap">agent-project-bootstrap</a>
+            <div class="track" title="Issues: 0, Fixes: 1, PRs: 3, Build Plan: 27">
+              
+              <i class="seg-fixes" style="width: 1.5%"></i>
+              <i class="seg-prs" style="width: 4.4%"></i>
+              <i class="seg-bp" style="width: 39.7%"></i>
+            </div>
+            <span class="val">31</span>
+          </div>
+          
+          <div class="hbar-row">
+            <a href="https://github.com/edwardlthompson/trendalgo-bot" target="_blank" rel="noopener" title="trendalgo-bot">trendalgo-bot</a>
+            <div class="track" title="Issues: 0, Fixes: 0, PRs: 2, Build Plan: 29">
+              
+              
+              <i class="seg-prs" style="width: 2.9%"></i>
+              <i class="seg-bp" style="width: 42.6%"></i>
+            </div>
+            <span class="val">31</span>
+          </div>
+          
+          <div class="hbar-row">
+            <a href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener" title="screen-wakelock-detector">screen-wakelock-detector</a>
+            <div class="track" title="Issues: 0, Fixes: 0, PRs: 9, Build Plan: 22">
+              
+              
+              <i class="seg-prs" style="width: 13.2%"></i>
+              <i class="seg-bp" style="width: 32.4%"></i>
+            </div>
+            <span class="val">31</span>
+          </div>
+          
+          <div class="hbar-row">
+            <a href="https://github.com/edwardlthompson/prism-mail" target="_blank" rel="noopener" title="prism-mail">prism-mail</a>
+            <div class="track" title="Issues: 0, Fixes: 1, PRs: 2, Build Plan: 26">
+              
+              <i class="seg-fixes" style="width: 1.5%"></i>
+              <i class="seg-prs" style="width: 2.9%"></i>
+              <i class="seg-bp" style="width: 38.2%"></i>
+            </div>
+            <span class="val">29</span>
+          </div>
+          
+          <div class="hbar-row">
+            <a href="https://github.com/edwardlthompson/Argus" target="_blank" rel="noopener" title="Argus">Argus</a>
+            <div class="track" title="Issues: 0, Fixes: 0, PRs: 1, Build Plan: 27">
+              
+              
+              <i class="seg-prs" style="width: 1.5%"></i>
+              <i class="seg-bp" style="width: 39.7%"></i>
+            </div>
+            <span class="val">28</span>
           </div>
           
         </div>
@@ -590,6 +605,7 @@
           <span><span class="swatch swatch-issues"></span>Issues</span>
           <span><span class="swatch swatch-fixes"></span>Open Fixes</span>
           <span><span class="swatch swatch-prs"></span>Open PRs</span>
+          <span><span class="swatch swatch-bp"></span>Build Plan Items</span>
         </div>
         
       </div>
@@ -600,20 +616,20 @@
           
           <div class="hbar-row">
             <span>Auto-safe</span>
-            <div class="track"><i style="width: 95.1%"></i></div>
-            <span class="val">58</span>
+            <div class="track"><i style="width: 0.0%"></i></div>
+            <span class="val">0</span>
           </div>
           
           <div class="hbar-row">
             <span>Agent</span>
-            <div class="track"><i style="width: 4.9%"></i></div>
+            <div class="track"><i style="width: 17.6%"></i></div>
             <span class="val">3</span>
           </div>
           
           <div class="hbar-row">
             <span>Human</span>
-            <div class="track"><i style="width: 0.0%"></i></div>
-            <span class="val">0</span>
+            <div class="track"><i style="width: 82.4%"></i></div>
+            <span class="val">14</span>
           </div>
           
         </div>
@@ -622,8 +638,8 @@
           
           <div class="hbar-row">
             <span>SEC</span>
-            <div class="track"><i style="width: 95.1%"></i></div>
-            <span class="val">58</span>
+            <div class="track"><i style="width: 82.4%"></i></div>
+            <span class="val">14</span>
           </div>
           
           <div class="hbar-row">
@@ -646,7 +662,7 @@
           
           <div class="hbar-row">
             <span>AGENT</span>
-            <div class="track"><i style="width: 1.6%"></i></div>
+            <div class="track"><i style="width: 5.9%"></i></div>
             <span class="val">1</span>
           </div>
           
@@ -658,7 +674,7 @@
           
           <div class="hbar-row">
             <span>OTHER</span>
-            <div class="track"><i style="width: 3.3%"></i></div>
+            <div class="track"><i style="width: 11.8%"></i></div>
             <span class="val">2</span>
           </div>
           
@@ -671,9 +687,9 @@
     <div class="panel">
       <p class="empty" style="color:var(--ink)">
         Open fixes:
-        <strong>61</strong>
+        <strong>17</strong>
         →
-        <strong>61</strong>
+        <strong>17</strong>
         (Δ 0)
       </p>
     </div>
@@ -681,15 +697,15 @@
 
     <!-- Filterable Fleet Table -->
     <h2>Fleet (30)</h2>
-    <p class="section-note">Every active repo — sorted by Red CI, Open Issues, Open Fixes, then Open PRs. GitHub Issues and PRs are strictly separated.</p>
+    <p class="section-note">Every active repo, highest <strong>Total</strong> first. Total = Issues + Open PRs + Open Fixes + OBPI (Open Build Plan Items: open 🔲 BUILD_PLAN rows plus unchecked NEWS_INBOX entries). OBPI is 0 where no local board has been scanned yet.</p>
     <div class="panel">
       
       <div class="fleet-controls">
         <div class="filter-pills" role="group" aria-label="Filter repositories">
           <button type="button" class="filter-btn active" data-filter="all">All (30)</button>
-          <button type="button" class="filter-btn" data-filter="needs_action">Needs Action (29)</button>
+          <button type="button" class="filter-btn" data-filter="needs_action">Needs Action (28)</button>
           <button type="button" class="filter-btn" data-filter="red_ci">Red CI (0)</button>
-          <button type="button" class="filter-btn" data-filter="clean">Clean (1)</button>
+          <button type="button" class="filter-btn" data-filter="clean">Clean (2)</button>
         </div>
         <input id="fleet-search" class="search-box" type="search" placeholder="Search repos..." aria-label="Search repositories" />
       </div>
@@ -702,67 +718,13 @@
               <th class="num">Issues</th>
               <th class="num">Open PRs</th>
               <th class="num">Open Fixes</th>
+              <th class="num">OBPI</th>
+              <th class="num">Total</th>
               <th>Last Push</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="google-messages-for-desktop">
-              <td><a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop" target="_blank" rel="noopener">Google-Messages-For-Desktop</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num">1</td>
-              <td class="num">3</td>
-              <td class="num">3</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-10</td>
-              <td><span class="pill pill-warn">Open Issues</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="3d-game-optimizer">
-              <td><a href="https://github.com/edwardlthompson/3d-game-optimizer" target="_blank" rel="noopener">3d-game-optimizer</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num">1</td>
-              <td class="num">1</td>
-              <td class="num">3</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
-              <td><span class="pill pill-warn">Open Issues</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="iris">
-              <td><a href="https://github.com/edwardlthompson/iris" target="_blank" rel="noopener">iris</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">3</td>
-              <td class="num">3</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="screen-wakelock-detector">
-              <td><a href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener">screen-wakelock-detector</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">9</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
             
             <tr data-filter="needs_action" data-needs="1" data-name="aetherfeed">
               <td><a href="https://github.com/edwardlthompson/aetherfeed" target="_blank" rel="noopener">aetherfeed</a></td>
@@ -773,7 +735,9 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">8</td>
-              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">59</td>
+              <td class="num hot-total"><strong>68</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
             </tr>
@@ -786,37 +750,11 @@
                 
               </td>
               <td class="num muted-zero">0</td>
-              <td class="num">8</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="point-and-shoot">
-              <td><a href="https://github.com/edwardlthompson/point-and-shoot" target="_blank" rel="noopener">point-and-shoot</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">8</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="chromaflow">
-              <td><a href="https://github.com/edwardlthompson/chromaflow" target="_blank" rel="noopener">chromaflow</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">5</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
+              <td class="num">9</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">33</td>
+              <td class="num hot-total"><strong>43</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
             </tr>
             
@@ -829,8 +767,10 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">4</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">29</td>
+              <td class="num hot-total"><strong>34</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-17</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
             </tr>
             
@@ -843,191 +783,27 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">3</td>
-              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">27</td>
+              <td class="num hot-total"><strong>31</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
             </tr>
             
-            <tr data-filter="needs_action" data-needs="1" data-name="lineage-lens">
-              <td><a href="https://github.com/edwardlthompson/lineage-lens" target="_blank" rel="noopener">lineage-lens</a></td>
+            <tr data-filter="needs_action" data-needs="1" data-name="screen-wakelock-detector">
+              <td><a href="https://github.com/edwardlthompson/screen-wakelock-detector" target="_blank" rel="noopener">screen-wakelock-detector</a></td>
               <td>
                 
                 <span class="ci-dot ci-passing"><i></i>Pass</span>
                 
               </td>
               <td class="num muted-zero">0</td>
-              <td class="num">3</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="qraft">
-              <td><a href="https://github.com/edwardlthompson/QRaft" target="_blank" rel="noopener">QRaft</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
+              <td class="num">9</td>
               <td class="num muted-zero">0</td>
-              <td class="num">3</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="syncmark">
-              <td><a href="https://github.com/edwardlthompson/SyncMark" target="_blank" rel="noopener">SyncMark</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">3</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-14</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="astroalarm">
-              <td><a href="https://github.com/edwardlthompson/AstroAlarm" target="_blank" rel="noopener">AstroAlarm</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-14</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="bl4-forge">
-              <td><a href="https://github.com/edwardlthompson/bl4-forge" target="_blank" rel="noopener">bl4-forge</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-14</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="devpulse">
-              <td><a href="https://github.com/edwardlthompson/DevPulse" target="_blank" rel="noopener">DevPulse</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">22</td>
+              <td class="num hot-total"><strong>31</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="expeditiongauge">
-              <td><a href="https://github.com/edwardlthompson/ExpeditionGauge" target="_blank" rel="noopener">ExpeditionGauge</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="hermeslauncher">
-              <td><a href="https://github.com/edwardlthompson/HermesLauncher" target="_blank" rel="noopener">HermesLauncher</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="multiappshare-">
-              <td><a href="https://github.com/edwardlthompson/MultiAppShare-" target="_blank" rel="noopener">MultiAppShare-</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="obdforge">
-              <td><a href="https://github.com/edwardlthompson/OBDForge" target="_blank" rel="noopener">OBDForge</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-13</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="openshouter">
-              <td><a href="https://github.com/edwardlthompson/OpenShouter" target="_blank" rel="noopener">OpenShouter</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="prism-mail">
-              <td><a href="https://github.com/edwardlthompson/prism-mail" target="_blank" rel="noopener">prism-mail</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-10</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="quickmediaingest">
-              <td><a href="https://github.com/edwardlthompson/QuickMediaIngest" target="_blank" rel="noopener">QuickMediaIngest</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
             </tr>
             
             <tr data-filter="needs_action" data-needs="1" data-name="trendalgo-bot">
@@ -1039,13 +815,15 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">2</td>
-              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">29</td>
+              <td class="num hot-total"><strong>31</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-10</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
             </tr>
             
-            <tr data-filter="needs_action" data-needs="1" data-name="vault-organizer">
-              <td><a href="https://github.com/edwardlthompson/vault-organizer" target="_blank" rel="noopener">vault-organizer</a></td>
+            <tr data-filter="needs_action" data-needs="1" data-name="prism-mail">
+              <td><a href="https://github.com/edwardlthompson/prism-mail" target="_blank" rel="noopener">prism-mail</a></td>
               <td>
                 
                 <span class="ci-dot ci-passing"><i></i>Pass</span>
@@ -1053,7 +831,9 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">2</td>
-              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">26</td>
+              <td class="num hot-total"><strong>29</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-10</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
             </tr>
@@ -1067,9 +847,315 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">1</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">27</td>
+              <td class="num hot-total"><strong>28</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-17</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="bl4-forge">
+              <td><a href="https://github.com/edwardlthompson/bl4-forge" target="_blank" rel="noopener">bl4-forge</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
               <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">23</td>
+              <td class="num hot-total"><strong>26</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-14</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="syncmark">
+              <td><a href="https://github.com/edwardlthompson/SyncMark" target="_blank" rel="noopener">SyncMark</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">5</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">19</td>
+              <td class="num hot-total"><strong>25</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
               <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="chromaflow">
+              <td><a href="https://github.com/edwardlthompson/chromaflow" target="_blank" rel="noopener">chromaflow</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">5</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">18</td>
+              <td class="num hot-total"><strong>24</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="lineage-lens">
+              <td><a href="https://github.com/edwardlthompson/lineage-lens" target="_blank" rel="noopener">lineage-lens</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">4</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">19</td>
+              <td class="num hot-total"><strong>24</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="qraft">
+              <td><a href="https://github.com/edwardlthompson/QRaft" target="_blank" rel="noopener">QRaft</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">3</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">17</td>
+              <td class="num hot-total"><strong>21</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="vault-organizer">
+              <td><a href="https://github.com/edwardlthompson/vault-organizer" target="_blank" rel="noopener">vault-organizer</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">17</td>
+              <td class="num hot-total"><strong>20</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-10</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="3d-game-optimizer">
+              <td><a href="https://github.com/edwardlthompson/3d-game-optimizer" target="_blank" rel="noopener">3d-game-optimizer</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num">1</td>
+              <td class="num">1</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">16</td>
+              <td class="num"><strong>19</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
+              <td><span class="pill pill-warn">Open Issues</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="openshouter">
+              <td><a href="https://github.com/edwardlthompson/OpenShouter" target="_blank" rel="noopener">OpenShouter</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">17</td>
+              <td class="num"><strong>19</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="hermeslauncher">
+              <td><a href="https://github.com/edwardlthompson/HermesLauncher" target="_blank" rel="noopener">HermesLauncher</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">16</td>
+              <td class="num"><strong>18</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="google-messages-for-desktop">
+              <td><a href="https://github.com/edwardlthompson/Google-Messages-For-Desktop" target="_blank" rel="noopener">Google-Messages-For-Desktop</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num">1</td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">8</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
+              <td><span class="pill pill-warn">Open Issues</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="astroalarm">
+              <td><a href="https://github.com/edwardlthompson/AstroAlarm" target="_blank" rel="noopener">AstroAlarm</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">9</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-14</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="devpulse">
+              <td><a href="https://github.com/edwardlthompson/DevPulse" target="_blank" rel="noopener">DevPulse</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">9</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="expeditiongauge">
+              <td><a href="https://github.com/edwardlthompson/ExpeditionGauge" target="_blank" rel="noopener">ExpeditionGauge</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">9</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-15</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="multiappshare-">
+              <td><a href="https://github.com/edwardlthompson/MultiAppShare-" target="_blank" rel="noopener">MultiAppShare-</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">9</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="quickmediaingest">
+              <td><a href="https://github.com/edwardlthompson/QuickMediaIngest" target="_blank" rel="noopener">QuickMediaIngest</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">9</td>
+              <td class="num"><strong>11</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-12</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="linkslander-edwardlthompson">
+              <td><a href="https://github.com/edwardlthompson/linkslander-edwardlthompson" target="_blank" rel="noopener">linkslander-edwardlthompson</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num">1</td>
+              <td class="num" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">5</td>
+              <td class="num"><strong>8</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-16</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="point-and-shoot">
+              <td><a href="https://github.com/edwardlthompson/point-and-shoot" target="_blank" rel="noopener">point-and-shoot</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">8</td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num"><strong>8</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="iris">
+              <td><a href="https://github.com/edwardlthompson/iris" target="_blank" rel="noopener">iris</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">3</td>
+              <td class="num">2</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num"><strong>5</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-17</td>
+              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+            </tr>
+            
+            <tr data-filter="needs_action" data-needs="1" data-name="obdforge">
+              <td><a href="https://github.com/edwardlthompson/OBDForge" target="_blank" rel="noopener">OBDForge</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num"><strong>2</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-13</td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
             </tr>
             
             <tr data-filter="needs_action" data-needs="1" data-name="janusboot">
@@ -1081,37 +1167,11 @@
               </td>
               <td class="num muted-zero">0</td>
               <td class="num">1</td>
-              <td class="num">2</td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num"><strong>1</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-03</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="linkslander-edwardlthompson">
-              <td><a href="https://github.com/edwardlthompson/linkslander-edwardlthompson" target="_blank" rel="noopener">linkslander-edwardlthompson</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num">1</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-11</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
-            </tr>
-            
-            <tr data-filter="needs_action" data-needs="1" data-name="takein-sms">
-              <td><a href="https://github.com/edwardlthompson/takein-sms" target="_blank" rel="noopener">takein-sms</a></td>
-              <td>
-                
-                <span class="ci-dot ci-passing"><i></i>Pass</span>
-                
-              </td>
-              <td class="num muted-zero">0</td>
-              <td class="num muted-zero">0</td>
-              <td class="num">2</td>
-              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-09</td>
-              <td><span class="pill pill-warn">Hygiene Fix</span></td>
+              <td><span class="pill pill-info">PR Backlog</span></td>
             </tr>
             
             <tr data-filter="clean" data-needs="0" data-name="edwardlthompson">
@@ -1124,7 +1184,25 @@
               <td class="num muted-zero">0</td>
               <td class="num muted-zero">0</td>
               <td class="num muted-zero">0</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num muted-zero"><strong>0</strong></td>
               <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-11-18</td>
+              <td><span class="pill pill-good">Clean</span></td>
+            </tr>
+            
+            <tr data-filter="clean" data-needs="0" data-name="takein-sms">
+              <td><a href="https://github.com/edwardlthompson/takein-sms" target="_blank" rel="noopener">takein-sms</a></td>
+              <td>
+                
+                <span class="ci-dot ci-passing"><i></i>Pass</span>
+                
+              </td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero">0</td>
+              <td class="num muted-zero" title="Open BUILD_PLAN rows + unchecked NEWS_INBOX items">0</td>
+              <td class="num muted-zero"><strong>0</strong></td>
+              <td style="color:var(--muted);font-variant-numeric:tabular-nums">2026-12-09</td>
               <td><span class="pill pill-good">Clean</span></td>
             </tr>
             
