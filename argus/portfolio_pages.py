@@ -8,9 +8,15 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from argus.buildplan_scan import load_counts, per_repo
 from argus.models import RepoPlan
 from argus.paths import DIST_DIR, TEMPLATES_DIR, ensure_runtime_dirs
 from argus.report_view import build_report_view
+
+
+def _obpi_counts(dist_dir: Path | None = None) -> dict[str, int]:
+    """Open Build Plan Items per repo from the last local BUILD_PLAN/news scan."""
+    return per_repo(load_counts(dist_dir or DIST_DIR))
 
 
 def compose_portfolio_pages_html(
@@ -19,6 +25,7 @@ def compose_portfolio_pages_html(
     health_delta: dict[str, Any] | None = None,
     target_label: str = "portfolio",
     mode: str = "run",
+    obpi: dict[str, int] | None = None,
 ) -> str:
     view = build_report_view(
         plans,
@@ -26,6 +33,7 @@ def compose_portfolio_pages_html(
         mode=mode,
         health_delta=health_delta,
         pages_safe=True,
+        obpi=obpi,
         report_banner=(
             "Public dashboard — metrics only. Per-repo security findings are never listed here."
         ),
@@ -48,18 +56,21 @@ def write_portfolio_pages(
     ensure_runtime_dirs()
     out = dist_dir or DIST_DIR
     out.mkdir(parents=True, exist_ok=True)
+    obpi = _obpi_counts(out)
     view = build_report_view(
         plans,
         target_label=target_label,
         mode=mode,
         health_delta=health_delta,
         pages_safe=True,
+        obpi=obpi,
     )
     html = compose_portfolio_pages_html(
         plans,
         health_delta=health_delta,
         target_label=target_label,
         mode=mode,
+        obpi=obpi,
     )
     html_path = out / "portfolio-pages.html"
     json_path = out / "portfolio-pages.json"

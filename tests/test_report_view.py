@@ -54,23 +54,24 @@ def test_fleet_lists_every_active_repo_sorted_by_issues():
     assert "mean_attention" not in view["stats"]
 
 
-def test_fleet_sorts_issues_then_open_prs():
-    low_i_high_pr = _plain("alpha", issues=1, attention=90.0)
-    low_i_high_pr.repo.raw["open_prs_count"] = 20
-    low_i_high_pr.repo.raw["open_issues_only"] = 1
+def test_fleet_sorts_by_combined_total_then_issues():
+    # Totals: alpha = 1 issue + 20 PRs = 21, bravo = 5, charlie = 1 + 3 = 4.
+    big_total = _plain("alpha", issues=1, attention=90.0)
+    big_total.repo.raw["open_prs_count"] = 20
+    big_total.repo.raw["open_issues_only"] = 1
     high_i = _plain("bravo", issues=5, attention=10.0)
     high_i.repo.raw["open_prs_count"] = 0
     high_i.repo.raw["open_issues_only"] = 5
-    same_i_more_pr = _plain("charlie", issues=1, attention=5.0)
-    same_i_more_pr.repo.raw["open_prs_count"] = 3
-    same_i_more_pr.repo.raw["open_issues_only"] = 1
+    smaller = _plain("charlie", issues=1, attention=5.0)
+    smaller.repo.raw["open_prs_count"] = 3
+    smaller.repo.raw["open_issues_only"] = 1
     view = build_report_view(
-        [low_i_high_pr, high_i, same_i_more_pr],
+        [big_total, high_i, smaller],
         target_label="t",
         mode="run",
         pages_safe=True,
     )
-    assert [r["name"] for r in view["fleet"]] == ["bravo", "alpha", "charlie"]
+    assert [r["name"] for r in view["fleet"]] == ["alpha", "bravo", "charlie"]
 
 
 def test_gh_issues_excludes_prs_from_open_issues_count():
